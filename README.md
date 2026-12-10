@@ -100,6 +100,189 @@ Free for 14 days, then a one-time 39.99 euros via GLX token. No subscription, no
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 What's inside
+
+### 🔗 Who controls, who receives
+
+Control always comes from **GLX Remote Windows**. All other programs in the group are receivers: they show a GLX ID and a password, ask before every connection and can then be viewed and operated.
+
+```mermaid
+flowchart LR
+    W["🖥️ GLX Remote Windows<br/>(helper)"]
+    W -- controls --> W2["🖥️ GLX Remote Windows<br/>on another PC"]
+    W -- controls --> C["💻 GLX Remote Client<br/>(installed)"]
+    W -- controls --> Q["⚡ GLX Remote Quick<br/>(no installation)"]
+    W -- controls --> A["📱 GLX Remote Android<br/>(phone, tablet)"]
+    W -- controls --> T["📺 GLX Remote TV<br/>(Android TV, Google TV, Fire TV)"]
+    G(["🌐 GLX server<br/>GLX Remote relay"]) -. relays over the internet .- W
+```
+
+| Program | Device | Role |
+|---|---|---|
+| **GLX Remote Windows** | Windows 10 and 11 | **Controls** other devices and can also receive help |
+| **GLX Remote Client** | Windows | **Receives**, installed once, waits in the notification area |
+| **GLX Remote Quick** | Windows, a single EXE | **Receives**, no installation, new password for every session |
+| **GLX Remote Android** | Android phones and tablets from Android 6 | **Receives**, picture and chat, control via accessibility service |
+| **GLX Remote Android TV** (app "GLX Remote TV") | Android TV, Google TV, Fire TV from Android 6 | **Receives**, with a remote control in the helper's session window |
+| GLX server (GLX Remote relay) | Server | Brokers connections over the internet and only passes on the end-to-end encrypted data |
+
+- On the same network devices connect **directly**, over the internet through the **GLX server**.
+- GLX Remote Windows and GLX Remote Client can also be linked to a **GLX Cloud**. Cloud administrators then control the PC right in the web browser (for example in GLX Browser, Chrome, Edge or Firefox).
+- The installed version and Quick share the same GLX ID on a PC. When the installed version starts, it closes a running Quick. When Quick starts while the installed version is running, it brings that window to the front and closes itself.
+
+### 🖥️ Main window
+
+| Area | What you find there |
+|---|---|
+| **Connect** | Left "Share this PC" with your GLX ID, your password, Copy, New password and the switch "Allow remote access to this PC". Right "Control a device" with GLX ID or IP address, password and "Remember password". Below that the last 9 devices. |
+| **My devices** | All devices you have been connected to, as cards with preview picture, device icon, your own name, GLX ID, "Last", online/offline status and whether a password is stored. Buttons: Connect, Store password, Rename, Remove. One click fills in the ID, a double click connects. |
+| **Settings** | Side menu with 9 pages (see below) |
+| **Info** | Version and an overview of what GLX Remote can do |
+| **Status bar** | Ready for connections, connected to the GLX server or home network only, own GLX ID and PC name, update check |
+
+At start a small splash screen in the chosen design shows logo, name and the real loading progress. Then the window appears fully built.
+
+### 🪟 Session window when controlling a PC
+
+| Button | What it does |
+|---|---|
+| **Display** | Picture quality Fast, Balanced or High, frames per second 5, 10, 15, 20 or 30, choose the monitor (with resolution, main monitor marked), fit to window or original size |
+| **Keys** | Send 14 key combinations to the other PC (list below) |
+| **Files** | Browse folders on the other PC (overview with Desktop, Documents, Downloads, Pictures and drives), download and upload files, transfers with progress bar and cancel |
+| **Snip** | Mark a part of the screen and save or send it (see below) |
+| **Talk** | Microphone on or off, with level meter in the button |
+| **Sound** | Choose microphone and speaker, volume 50, 100, 150 or 200 % |
+| **Chat** | Chat as a side panel next to the picture, with a counter for new messages |
+| **Options** | Control on or off (off = view only), sync clipboard, minimize or show the info window on the other side |
+| **Reload (F5)** | Releases all keys, closes open windows and fetches a fresh picture |
+| **Full screen (F11)** | Full screen on or off |
+| **Disconnect** | End the session (with confirmation) |
+
+When the window gets narrow, all buttons move into a single "Menu". On the right of the bar there is a display for picture and connection.
+
+<details>
+<summary><b>Show all 14 key combinations</b></summary>
+
+Windows key (Start menu), Alt+Tab (switch windows), Ctrl+Shift+Esc (Task Manager), Win+D (show desktop), Win+E (File Explorer), Win+R (Run), Win+I (Settings), Win+X (quick menu), Win+Shift+S (Windows snip), Print Screen, Win+V (clipboard history), Win+. (emojis), Alt+F4 (close window), Win+L (lock PC, with confirmation)
+
+</details>
+
+### ✂️ Snip tool
+
+- Drag an area with the mouse, move it or adjust it at the dots, or take the **whole screen**.
+- **5 tools:** arrow, box, highlighter, pen, text.
+- **7 colours:** red, yellow, green, blue, pink, white, black. **3 widths:** thin, medium, thick. **Undo.**
+- **Save on my PC** (right away to Documents\GLX Remote\Screenshots), **Save as…** or **Send to other side**.
+- The other side can in turn send you an annotated screenshot from their info window.
+
+### 🎬 Picture, sound and files
+
+- **Screen capture** via Windows Desktop Duplication: exactly the picture Windows shows, with all pop-ups and menus, without flicker on the other side.
+- **H.264 video** with the Windows encoder (Media Foundation), up to 30 frames per second. If that fails, the session switches to JPEG frames. Only changes are sent.
+- **Adapts to the connection:** 4 levels, throttled on slow lines and raised again on good ones.
+- **Talk:** 16 kHz mono, automatic volume for quiet microphones, noise gate in speech pauses, echo protection, small buffer against delay.
+- **Files** in both directions, received files go to Downloads\GLX Remote (folder can be changed). Cancelled half files are deleted.
+- **Clipboard:** copied text goes both ways if you like.
+- During the session the other PC and its screen stay awake.
+
+### 📱 Controlling Android phones, tablets and TVs
+
+| In the session window | Phone and tablet | TV |
+|---|---|---|
+| Back, Home | ✅ | ✅ |
+| Apps (recent apps) | ✅ | – |
+| Remote control next to the picture (can be shown and hidden) | – | ✅ |
+| Keys (14 device keys, list below) | ✅ | ✅ |
+| Write text into the selected input field | ✅ | – (type directly on the keyboard) |
+| Display, snip, chat, options, reload, full screen, disconnect | ✅ | ✅ |
+
+- **Mouse:** left click = tap, hold = long press, drag = swipe, right click = context menu, mouse back button = back, mouse wheel = scroll, Shift + mouse wheel = scroll sideways. Arrow keys and Enter work like the remote.
+- **Remote control in 3 looks:** Homatics, Philips (Ambilight) or Android TV, chosen automatically by device. With power menu, settings, D-pad and OK, back, home, recent apps, volume up, volume down, mute, notifications, previous track, play/pause, next track and app keys (Netflix, YouTube, Prime Video, Disney+ or Google Play).
+- **Device keys:** notifications, quick settings, power menu, screenshot on the device, volume up, volume down, mute on/off, play/pause, next track, previous track, stop, recent apps, back, home.
+- The session window shows whether control is turned on on the device.
+
+<details>
+<summary><b>Setup guide for TVs: 12 brands and devices</b></summary>
+
+Under Settings → Android and TV you choose the brand and the step-by-step guide adapts (paths for Android TV, Google TV and Fire TV):
+
+Homatics (Box R, Box Q, Dongle) · Sony Bravia · Philips (Ambilight) · TCL · Hisense · Xiaomi (Mi TV, TV Box) · Sharp · Panasonic · Grundig · Telefunken / Metz · Amazon Fire TV (Stick, Cube) · Others: Chromecast, Google TV Streamer, Nvidia Shield
+
+Not possible are TVs without Android: Samsung (Tizen), LG (webOS), Hisense with VIDAA and Philips with Titan OS. A Fire TV Stick or Google TV Streamer on the HDMI port makes them remote-controllable.
+
+There is also a separate 7-step guide for phones and tablets.
+
+</details>
+
+### 🛡️ Admin prompts and your own devices
+
+- **Service for admin prompts:** a small Windows service lets the helper operate security prompts (Yes/No with shield), the lock screen and elevated programs. Windows asks for admin rights once during setup, set up and remove with one click.
+- **Unattended access:** fixed password with at least 8 characters, then no confirmation is needed. Only the info window appears.
+- **Start with Windows:** starts hidden in the notification area, with the window if you like.
+- **Passwords per device** are stored encrypted with Windows protection, then one click connects.
+
+### 🔐 Connection and security
+
+- **GLX ID** with 9 digits (e.g. 123 456 789), stays the same on the device.
+- **Password** with 6 characters from letters and digits without look-alikes (no 0/O, 1/l/i).
+- Every connection needs GLX ID and password, then **confirmation** on the device (the request expires after 60 seconds).
+- After **5 wrong passwords** further attempts are blocked for **5 minutes**.
+- **End-to-end encryption:** ECDH P-256 key exchange, a separate AES-GCM key for each direction. The password proof (HMAC-SHA256) is bound to the key exchange, so nobody can get in between, not even the GLX server.
+- The connection to the GLX server additionally uses TLS.
+- **Home network:** search for the GLX ID by broadcast (UDP port 47811), direct connection over TCP port 47810. Alternatively enter the IP address.
+
+### ⚙️ Settings
+
+| Page | Content |
+|---|---|
+| General | 12 designs, language German or English, your name for the info window on the other side, back up and restore everything as ZIP (settings, devices, favourites, preview pictures) |
+| Session | Defaults for picture quality and frames per second, open session in full screen, chat side panel open, sync clipboard |
+| Sound | Microphone and speaker |
+| Files | Folder for received files, folder for screenshots |
+| Unattended access | Fixed password, start with Windows, show window at start, service for admin prompts |
+| GLX Cloud | Link with address and pairing code, or unlink |
+| Android and TV | Setup guide for phones, tablets and 12 TV brands |
+| Updates | Status, check for updates, check automatically: off, 10 min, 30 min, 1 h, 6 h or daily |
+| Licence | Trial, activate or remove GLX token |
+
+**12 designs:** GLX Neon, Dark, Light, Black, Ocean, Forest, Sunset, Ruby, Sand, Lavender, Silbermuschel, High contrast
+
+### 🪪 Info window during the help session
+
+While someone is connected, a separate window in the middle of the screen shows:
+
+| Field | Content |
+|---|---|
+| Helper | Name the helper set in GLX Remote Windows |
+| Windows account, PC name, GLX ID, address | who is connecting and from where |
+| Since, duration | start time and running clock |
+| Access | "Allowed by you" or "Unattended (fixed password)" |
+
+Buttons at the top: **Chat** (with a counter for unread messages), **microphone on/off** (with level meter, glows when the helper is talking), **Send file**, **Send screenshot** (snip with arrows, boxes, highlighter, pen and text) and **Disconnect**. The X only sends the window to the taskbar, the session keeps running.
+
+### ⚖️ The three Windows programs compared
+
+| | GLX Remote Windows | GLX Remote Client | GLX Remote Quick |
+|---|:---:|:---:|:---:|
+| Control other devices | ✅ | – | – |
+| Receive help (share this PC) | ✅ | ✅ | ✅ |
+| Installation | Setup | Setup | none, one EXE |
+| Password | stays until you click "New password" | stays until you click "New password" | new on every start and after every session |
+| Access without confirmation (fixed password) | ✅ | ✅ | – |
+| Start with Windows, wait in the notification area | ✅ | ✅ | – |
+| Service for admin prompts and lock screen | ✅ | ✅ | – |
+| Link with the GLX Cloud | ✅ | ✅ | – |
+| Choose the folder for received files | ✅ | ✅ | – (Downloads\GLX Remote) |
+| Info window with chat, microphone, send file and screenshot | ✅ | ✅ | ✅ |
+| My devices, session window, snip tool | ✅ | – | – |
+| Back up and restore settings (ZIP) | ✅ | ✅ | ✅ |
+| Updates | download, verify and start setup | download, verify and start setup | opens the download page |
+| Licence | 14-day trial, then GLX token | free | free |
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Requirements
 
 - Windows 10 or Windows 11 (64-bit)
