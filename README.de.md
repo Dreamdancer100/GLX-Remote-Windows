@@ -126,6 +126,24 @@ Support: **info@glx-tools.de**
 
 ---
 
+<!-- glx-family:start -->
+## 🧭 Die GLX Programmfamilie
+
+GLX Remote Windows gehört zu diesen GLX Programmgruppen:
+
+**GLX Remote** · [Gruppe anzeigen](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-remote&type=repositories)
+- [GLX Remote Client](https://github.com/Dreamdancer100/GLX-Remote-Client) – kostenloser Empfänger für Fernhilfe unter Windows
+- [GLX Remote Quick](https://github.com/Dreamdancer100/GLX-Remote-Quick) – portable Fernhilfe für Windows, ohne Installation
+- [GLX macOS Remote Basis](https://github.com/Dreamdancer100/GLX-Remote-macOS) – Fernwartung vom Mac aus
+- [GLX Remote macOS Client](https://github.com/Dreamdancer100/GLX-Remote-macOS-Client) – kostenlose Mac-App, um Fernhilfe zu empfangen
+- [GLX Remote Android](https://github.com/Dreamdancer100/GLX-Remote-Android) – kostenlose Fernhilfe für Android-Handys und Tablets
+- [GLX Remote Android TV](https://github.com/Dreamdancer100/GLX-Remote-Android-TV) – kostenlose Fernhilfe für Android TV und Google TV
+
+🔎 [Alle GLX Programme auf GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
+<!-- glx-family:end -->
+
+---
+
 ## 📄 Lizenz
 
 Copyright © 2026 GLX Tools – Gordon Lehmann. Alle Rechte vorbehalten.  
